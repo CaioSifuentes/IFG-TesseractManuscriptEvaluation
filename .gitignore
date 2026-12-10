@@ -1,0 +1,6 @@
+.venv/
+.vscode/
+docs/output/
+src/experiments/
+src/output/experiments/
+src/tessdata_best/

@@ -1,0 +1,9 @@
+tesseract v5.4.0.20240606
+Model: por (tessdata_best)
+Model file: C:\Users\caioc\Documents\IFG\TECII\Tesseract\src\tessdata_best\por.traineddata
+Model SHA256: 711de9dbb8052067bd42f16b9119967f30bada80d57e2ef24f65d09f531adb04
+OEM: 1 (LSTM)
+PSM: 6
+Internal binarization: Sauvola (method 2), window 0.5, kfactor 0.34
+Command: tesseract <image> <output> -l por --oem 1 --psm 6 -c thresholding_method=2 -c thresholding_window_size=0.5 -c thresholding_kfactor=0.34 txt tsv
+Preprocessing: src/pipeline/1_preprocess.py (grayscale, fixed margins and border)

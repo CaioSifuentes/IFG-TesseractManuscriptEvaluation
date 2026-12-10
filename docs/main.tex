@@ -1,0 +1,122 @@
+% !TEX root = main.tex
+% Compile from this folder with the project structure intact:
+% latexmk -pdf main.tex
+% All generated files are written to output/.
+%
+% The document is organized as:
+%   sections/    -> report sections
+%   appendices/  -> appendices
+% The structure, titles, tables and figures are ready;
+% the text paragraphs are placeholders and should be replaced.
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{lipsum}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue,
+  pdftitle={Analise do Tesseract OCR para reconhecimento de textos manuscritos}
+}
+
+\onehalfspacing
+\setlength{\emergencystretch}{2em}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  extendedchars=true,
+  inputencoding=utf8
+}
+\lstdefinestyle{ocr}{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+    {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+    {é}{{\'e}}1 {ê}{{\^e}}1 {É}{{\'E}}1
+    {í}{{\'i}}1 {Í}{{\'I}}1
+    {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1
+    {ú}{{\'u}}1 {Ú}{{\'U}}1
+    {ç}{{\c c}}1 {Ç}{{\c C}}1
+    {—}{{---}}1 {–}{{--}}1 {“}{{``}}1 {”}{{''}}1
+    {£}{{\textsterling}}1 {«}{{\guillemotleft}}1
+    {»}{{\guillemotright}}1 {º}{{\textordmasculine}}1
+    {ª}{{\textordfeminine}}1 {×}{{$\times$}}1
+}
+\renewcommand{\lstlistingname}{Listagem}
+
+\title{Análise do Tesseract OCR para o Reconhecimento de Textos Manuscritos}
+\author{Nome do aluno\\Instituto Federal de Goiás (IFG)}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este trabalho avalia o Tesseract OCR no reconhecimento de 16 páginas de
+atividades manuscritas. Foram testados diferentes pré-processamentos,
+configurações de segmentação e as recomendações oficiais de melhoria de
+qualidade do Tesseract. A configuração final (margens fixas, modelo
+tessdata\_best e binarização Sauvola interna) apresentou 68,94\% de taxa de
+erro por caractere (CER) e 90,81\% de taxa de erro por palavra (WER) na
+Atividade 5, contra 72,68\% e 92,95\% da configuração inicial. O ganho é
+real, mas pequeno: o Tesseract, treinado para texto impresso, continua sem
+produzir uma transcrição legível de escrita cursiva.
+\end{abstract}
+
+\noindent\textbf{Palavras-chave:} OCR; Tesseract; LSTM; redes convolucionais;
+reconhecimento de escrita manual.
+
+\newpage
+\tableofcontents
+\newpage
+
+% =====================================================================
+% Sections
+% =====================================================================
+\input{sections/01_tesseract}
+\input{sections/02_application}
+\input{sections/03_qualitative_analysis}
+\input{sections/04_quantitative_analysis}
+\input{sections/05_conclusion}
+\input{sections/06_references}
+
+% =====================================================================
+% Appendices
+% =====================================================================
+\clearpage
+\appendix
+\input{appendices/a_images}
+
+\end{document}

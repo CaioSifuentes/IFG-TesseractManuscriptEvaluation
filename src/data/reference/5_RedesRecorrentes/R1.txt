@@ -1,0 +1,9 @@
+1) O objetivo do modelo é prever a variação do número de passageiros. O resultado final pode ser negativo ou maior do que 100%. O problema é que a função 'sigmoid' retorna valores entre 0 e 1, não permitindo estes resultados. Portanto, devemos manter a função linear. Apesar disso, o erro no teste, usando sigmoid diminuiu de 34% para 32%, enquanto o erro no treino aumentou, provavelmente uma redução de overfitting.
+
+2) Com batch size = 1, cada atualização usa um único mês, com isso ruidos podem ter mais peso nas atualizações. A principal diferença foi no tempo de execução, muito maior. Houve também maior ajuste no treino e um aumento marginal no erro do teste.
+
+3) Como o batch size pequeno usa um único padrão por atualização, e como citado isso faz com que ruídos tenham mais peso na atualização, o learning rate 100x maior aumenta ainda mais a força dos ruídos. Como resultado, o erro no treino aumentou para 0,451.
+
+4) A entrada é de apenas 1 feature, o primeiro kernel tem 16 unidades (1 × 16 = 16 parâmetros). O segundo kernel tem 16 unidades (16 × 16 = 256) e, por fim, mais 16 parâmetros de bias. Assim o total da RNN é 288, somando a camada densa de 16 parâmetros e 1 bias, temos 305 parâmetros.
+
+5) Executando o modelo com as três células distintas, temos que LSTM obteve o menor erro no teste (0,293), com

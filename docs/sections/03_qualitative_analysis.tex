@@ -1,0 +1,59 @@
+% !TEX root = ../main.tex
+% =====================================================================
+\section{Análise Qualitativa}
+
+Como apresentado na seção anterior, os resultados do OCR não são
+satisfatórios, mesmo com o modelo \texttt{tessdata\_best} e as técnicas de
+pré-processamento aplicadas. A justificativa mais provável é que o modelo
+foi treinado com textos impressos, e não manuscritos. Porém, outras
+justificativas prováveis incluem a baixa resolução das imagens, a inclinação
+do texto e a caligrafia questionável do autor.
+
+\subsection{Exemplos de Erros}
+
+\paragraph{Não Reconhecimento de Palavras.} O Tesseract não reconhece
+nenhuma palavra, gerando apenas textos sem sentido.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/qualitative_analysis/example_1.png}
+\caption{Trecho manuscrito usado no exemplo de não reconhecimento de
+palavras.}
+\label{fig:exemplo-nao-reconhecimento}
+\end{figure}
+
+\begin{lstlisting}[style=ocr,basicstyle=\ttfamily\small]
+Comodo da sognatede ão E) Ansa do apra comchunishias jo
+"gana isa Mais comam o pila Nan dados ada Ex (18220
+\end{lstlisting}
+
+\paragraph{Palavras em Inglês.} Em alguns casos, em vez de símbolos
+aleatórios e texto sem sentido, o Tesseract gera palavras em inglês.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/qualitative_analysis/example_2.png}
+\caption{Trecho manuscrito usado no exemplo de palavras em inglês.}
+\label{fig:exemplo-palavras-ingles}
+\end{figure}
+
+\begin{lstlisting}[style=ocr,basicstyle=\ttfamily\small]
+We goes oo UN colvansto N Yada
+\end{lstlisting}
+
+\paragraph{Símbolos de Linhas.} O Tesseract produz várias linhas
+(\texttt{-}\texttt{-}\texttt{-}), possivelmente reconhecendo as linhas do
+papel pautado.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/qualitative_analysis/example_3.png}
+\caption{Trecho manuscrito usado no exemplo de símbolos de linhas.}
+\label{fig:exemplo-simbolos-linhas}
+\end{figure}
+
+\begin{lstlisting}[style=ocr,basicstyle=\ttfamily\small]
+RR e rat a –-–-–-–-–-–-–-–-–-–- o
+O pondo MARA Fo Ardicamdo 25 a2ina) elis, E
+1) . f
+\end{lstlisting}

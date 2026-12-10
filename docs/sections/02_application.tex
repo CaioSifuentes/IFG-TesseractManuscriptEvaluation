@@ -1,0 +1,153 @@
+% !TEX root = ../main.tex
+% =====================================================================
+\section{Aplicação às atividades manuscritas}
+
+\subsection{Corpus}
+Foram utilizadas imagens de cinco atividades manuscritas, totalizando 16 imagens. A Tabela \ref{tab:corpus} apresenta a quantidade de imagens por atividade.
+
+\begin{table}[H]
+\centering
+\caption{Atividades e quantidade de imagens processadas.}
+\label{tab:corpus}
+\begin{tabularx}{\textwidth}{@{}Xc@{}}
+\toprule
+\textbf{Atividade} & \textbf{Imagens} \\
+\midrule
+Introdução & 5 \\
+Playground & 2 \\
+Hiperparametrização & 2 \\
+Convolução & 5 \\
+Redes Recorrentes & 2 \\
+\midrule
+Total & 16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ambiente e configuração}
+Foi utilizado o Tesseract 5.4.0~\cite{tesseractwin} com o modelo \texttt{por} do repositório \texttt{tessdata\_best}~\cite{portraineddata}. A execução foi realizada em um notebook com processador Intel Core i5-11300H, 8 GB de RAM e Windows 11 com Python 3.13.7. A Tabela~\ref{tab:config} resume a configuração utilizada para a execução do OCR.
+
+\begin{table}[H]
+\centering
+\caption{Configuração da execução do OCR.}
+\label{tab:config}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Item} & \textbf{Valor} \\
+\midrule
+Tesseract & 5.4.0.20240606~\cite{tesseractwin} \\
+Modelo/idioma & \texttt{por} (tessdata\_best)~\cite{portraineddata} \\
+Segmentação (PSM) & 6 (bloco único de texto) \\
+Resolução & original \\
+Python & 3.13.7 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{PSM (Page Segmentation Mode):} indica como a página é segmentada
+antes do reconhecimento. O valor 6 assume um único bloco uniforme de texto,
+adequado às páginas de uma coluna; os modos 3, 4 e 11 foram testados, mas o
+6 apresentou o melhor resultado (Figura~\ref{fig:psm}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/psm.png}
+\caption{Palavras reconhecidas por modo de segmentação (PSM) em três páginas
+representativas: I1 (Introdução, página 1), P1 (Playground, página 1) e
+C4 (Convolução, página 4). O PSM 6 tem o melhor resultado nas três.}
+\label{fig:psm}
+\end{figure}
+
+\subsection{Pré-processamento}
+\label{sec:preprocessamento}
+A etapa 1 converte a foto para tons de cinza, remove margens fixas (4\% à
+esquerda, 1\% em cima e 2\% embaixo) e acrescenta uma borda branca de 12 px.
+A direita não é cortada porque em algumas fotos o texto chega até a borda.
+As margens retiram o fundo, os furos do fichário e as bordas da foto; a borda
+evita que o Tesseract interprete o limite da imagem como texto. Também foram
+testadas binarizações externas, remoção de ruído
+e ampliação; mas descartadas porque não melhoraram o resultado. A binarização
+que ficou é a interna do Tesseract (Sauvola), mostrada à direita na
+Figura~\ref{fig:preprocessamento}, junto com a imagem original e a preparada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.30\textwidth]{../src/data/inputs/5_RedesRecorrentes/R1.jpeg}\hfill
+\includegraphics[width=0.30\textwidth]{../src/output/1_processed/5_RedesRecorrentes/R1_gray.png}\hfill
+\includegraphics[width=0.30\textwidth]{../src/output/1_processed/5_RedesRecorrentes/R1_bin.png}
+\caption{Da esquerda para a direita: fotografia original; imagem preparada
+(cinza, margens removidas e borda branca, etapa 1); imagem binarizada pelo
+método Sauvola, gerada internamente pelo Tesseract (etapa 2).}
+\label{fig:preprocessamento}
+\end{figure}
+
+\subsection{Execução e organização dos resultados}
+O pipeline de execução é dividido em três etapas, que podem ser executadas separadamente. Abaixo é mostrado o fluxo de execução e a organização dos resultados.
+
+\begin{lstlisting}
+# executado a partir de src/
+python -m tools.setup_tessdata   # modelo best (uma vez)
+python -m pipeline 1             # pre-processamento
+python -m pipeline 2             # OCR com Tesseract
+python -m pipeline 3             # avaliacao CER/WER
+\end{lstlisting}
+
+O comando do Tesseract usa o modelo \texttt{tessdata\_best}, o motor LSTM,
+PSM 6 e a binarização Sauvola interna:
+
+\begin{lstlisting}
+tesseract <imagem> <saida> -l por --oem 1 --psm 6 \
+  --tessdata-dir tessdata_best \
+  -c thresholding_method=2 \
+  -c thresholding_window_size=0.5 \
+  -c thresholding_kfactor=0.34 txt tsv
+\end{lstlisting}
+
+\begin{lstlisting}
+src/output/2_tesseract/
+  1_Introducao/I1_gray.txt
+  1_Introducao/I1_gray.tsv
+  ...
+  summary.tsv
+  execution.txt
+\end{lstlisting}
+
+\subsection{Resultados por atividade e imagem}
+A Tabela~\ref{tab:resultados} mostra a quantidade de palavras e a confiança média informada pelo Tesseract. A confiança fica em torno de 30\%, provavelmente por ser texto manuscrito. Mais palavras não indica um bom resultado, pois os resultados podem ser resumidos em simbolos, palavras inexistentes e fragmentos sem sentido de texto.
+
+\begin{table}[H]
+\centering
+\caption{Resultados do OCR por atividade e imagem.}
+\label{tab:resultados}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\textbf{Atividade} & \textbf{Imagem} & \textbf{Palavras} & \textbf{Confiança (\%)} \\
+\midrule
+Introdução & I1 & 140 & 24,48 \\
+Introdução & I2 & 113 & 27,63 \\
+Introdução & I3 & 139 & 29,13 \\
+Introdução & I4 & 178 & 29,07 \\
+Introdução & I5 & 112 & 28,62 \\
+Playground & P1 & 105 & 32,23 \\
+Playground & P2 & 26 & 42,55 \\
+Hiperparametrização & H1 & 345 & 32,44 \\
+Hiperparametrização & H2 & 253 & 29,59 \\
+Convolução & C1 & 45 & 24,89 \\
+Convolução & C2 & 79 & 32,12 \\
+Convolução & C3 & 11 & 18,31 \\
+Convolução & C4 & 261 & 30,68 \\
+Convolução & C5 & 128 & 29,09 \\
+Redes Recorrentes & R1 & 196 & 37,34 \\
+Redes Recorrentes & R2 & 204 & 33,17 \\
+\midrule
+Total & 16 imagens & 2.335 & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+No Apêndice~\ref{ap:imagens} podem ser encontradas as imagens das cinco
+atividades e, para cada conjunto, as listagens com as saídas equivalentes
+produzidas pelo Tesseract. Essas listagens permitem comparar o manuscrito
+original com o texto efetivamente reconhecido pelo modelo.

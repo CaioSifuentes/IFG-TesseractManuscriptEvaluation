@@ -1,0 +1,55 @@
+% !TEX root = ../main.tex
+% =====================================================================
+\section{Análise Quantitativa}
+\label{sec:analise-quantitativa}
+
+Escolhemos para realizar a análise quantitativa a atividade de
+\textit{Redes Recorrentes} (Figura~\ref{fig:imagens-redes}, no
+Apêndice~\ref{ap:imagens}). As Listagens~\ref{lst:ref-r1}
+e~\ref{lst:ref-r2} apresentam o texto de referência considerado como
+gabarito para a análise, enquanto as Listagens~\ref{lst:ocr-r1}
+e~\ref{lst:ocr-r2}, no Apêndice~\ref{ap:imagens}, apresentam o texto
+reconhecido pelo Tesseract.
+
+\Needspace{10\baselineskip}
+\lstinputlisting[style=ocr,breakatwhitespace=true,
+  caption={Transcrição de referência da imagem R1 (gabarito).},
+  label={lst:ref-r1}]
+  {../src/data/reference/5_RedesRecorrentes/R1.txt}
+
+\Needspace{10\baselineskip}
+\lstinputlisting[style=ocr,breakatwhitespace=true,
+  caption={Transcrição de referência da imagem R2 (gabarito).},
+  label={lst:ref-r2}]
+  {../src/data/reference/5_RedesRecorrentes/R2.txt}
+
+\subsection{Resultados Quantitativos}
+
+Novamente, o texto reconhecido apresenta muitas alucinações e palavras
+inexistentes, não sendo suficiente para reconhecer o conteúdo da imagem.
+Isso fica claro pelos valores altos de CER e WER, que indicam que o modelo
+não conseguiu reconhecer corretamente as palavras da imagem. A
+Tabela~\ref{tab:avaliacao} apresenta os resultados quantitativos de CER e
+WER por imagem e para toda a atividade.
+
+\begin{table}[H]
+\centering
+\caption{Resultados de CER e WER da Atividade 5.}
+\label{tab:avaliacao}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Imagem} & \textbf{Caracteres} & \textbf{Palavras} & \textbf{CER} & \textbf{WER} \\
+\midrule
+R1 & 1.024 & 238 & 71,09\% & 92,86\% \\
+R2 & 956 & 230 & 66,63\% & 88,70\% \\
+\midrule
+Total & 1.980 & 468 & 68,94\% & 90,81\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Regras de Comparação}
+
+Antes de serem comparados, os textos de referência e os resultados do OCR passam por uma etapa de normalização. Todas as letras são convertidas para minúsculas e os acentos são removidos. Pontuações, símbolos e quebras de linha são substituídos por espaços, e espaços consecutivos são reduzidos a um único espaço. No cálculo do CER, os espaços são removidos, de modo que apenas os caracteres alfanuméricos sejam considerados. Já no WER, a comparação é feita palavra por palavra, considerando palavras separadas por espaços.
+
+Dessa forma, diferenças de capitalização, acentuação, pontuação e espaçamento não afetam as métricas, enquanto palavras omitidas, substituídas ou adicionadas pelo OCR são contabilizadas como erros.

@@ -1,0 +1,17 @@
+﻿file	words	mean_confidence
+1_Introducao/I1_gray.png	140	24.48
+1_Introducao/I2_gray.png	113	27.63
+1_Introducao/I3_gray.png	139	29.13
+1_Introducao/I4_gray.png	178	29.07
+1_Introducao/I5_gray.png	112	28.62
+2_Playground/P1_gray.png	105	32.23
+2_Playground/P2_gray.png	26	42.55
+3_HiperParametrizacao/H1_gray.png	345	32.44
+3_HiperParametrizacao/H2_gray.png	253	29.59
+4_Convolucao/C1_gray.png	45	24.89
+4_Convolucao/C2_gray.png	79	32.12
+4_Convolucao/C3_gray.png	11	18.31
+4_Convolucao/C4_gray.png	261	30.68
+4_Convolucao/C5_gray.png	128	29.09
+5_RedesRecorrentes/R1_gray.png	196	37.34
+5_RedesRecorrentes/R2_gray.png	204	33.17

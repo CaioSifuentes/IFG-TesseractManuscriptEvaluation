@@ -1,0 +1,4 @@
+﻿image	reference_chars	reference_words	char_sub	char_del	char_ins	cer	word_sub	word_del	word_ins	wer
+R1	1024	238	334	391	3	0.7109	174	47	0	0.9286
+R2	956	230	327	307	3	0.6663	175	28	1	0.8870
+TOTAL	1980	468	661	698	6	0.6894	349	75	1	0.9081

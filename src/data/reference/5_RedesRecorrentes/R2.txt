@@ -1,0 +1,6 @@
+0,319 de erro no treino. Em segundo lugar ficou a GRU, com 0,297 no teste e 0,311 no treino. E por último o Simple RNN, com 0,303 de erro no teste e 0,324 de erro no treino.
+Na curva de treino, o Simple RNN desce mais rápido no começo, mas entre as épocas 25-50 os modelos LSTM e GRU ultrapassam. Isso acontece, pois o Simple RNN possui menos parâmetros e portanto aprende rápido nas primeiras épocas. Porém seu erro maior acontece devido ao gradient vanishing resultando no esquecimento de informações antigas (principal problema do modelo); o LSTM e o GRU solucionam este problema e portanto tem resultados melhores.
+Alterando a função de saída para linear, os resultados não são tão diferentes, a não ser por Simple RNN, que overfit tendo 0.115 de erro no treino e 0,327 no teste. LSTM e GRU obtêm resultados melhores.
+
+4) Usando a função linear na saída, sem o ruído, o resultado do Simple RNN é superior ao resultado do LSTM. No teste, o LSTM tem erro de 0,117 e no treino de 0,093, o que indica provável overfitting. Por outro lado, o Simple RNN tem erro no teste de apenas 0,058. A causa é, provavelmente, o uso de dados simples demais para um modelo maior e mais complexo (LSTM).
+Observações sobre a transcrição:
