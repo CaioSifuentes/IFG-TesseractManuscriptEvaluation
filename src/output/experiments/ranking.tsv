@@ -1,0 +1,10 @@
+﻿variant	cer	wer
+original	0.7268	0.9295
+sauvola	0.7419	0.9103
+gray_2x	0.7465	0.9487
+otsu	0.7485	0.9252
+without_clahe	0.7551	0.9252
+current_2x	0.7854	0.9252
+lines_removed	0.7919	0.9231
+current	0.7965	0.9338
+without_nlm	0.8091	0.9316

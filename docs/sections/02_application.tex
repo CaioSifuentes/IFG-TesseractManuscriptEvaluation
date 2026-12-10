@@ -3,7 +3,7 @@
 \section{Aplicação às atividades manuscritas}
 
 \subsection{Corpus}
-Foram utilizadas imagens de cinco atividades manuscritas, totalizando 16 imagens. A Tabela \ref{tab:corpus} apresenta a quantidade de imagens por atividade.
+Foram utilizadas imagens de cinco atividades manuscritas, totalizando 16 imagens. A Tabela~\ref{tab:corpus} apresenta a quantidade de imagens por atividade.
 
 \begin{table}[H]
 \centering
@@ -47,7 +47,7 @@ Python & 3.13.7 \\
 
 \textbf{PSM (Page Segmentation Mode):} indica como a página é segmentada
 antes do reconhecimento. O valor 6 assume um único bloco uniforme de texto,
-adequado às páginas de uma coluna; os modos 3, 4 e 11 foram testados, mas o
+adequado às páginas de uma coluna; os modos 3, 4 e 11 foram testados, mas o modo
 6 apresentou o melhor resultado (Figura~\ref{fig:psm}).
 
 \begin{figure}[H]
@@ -63,19 +63,19 @@ C4 (Convolução, página 4). O PSM 6 tem o melhor resultado nas três.}
 \label{sec:preprocessamento}
 A etapa 1 converte a foto para tons de cinza, remove margens fixas (4\% à
 esquerda, 1\% em cima e 2\% embaixo) e acrescenta uma borda branca de 12 px.
-A direita não é cortada porque em algumas fotos o texto chega até a borda.
+A margem direita não é cortada porque em algumas fotos o texto chega até a borda.
 As margens retiram o fundo, os furos do fichário e as bordas da foto; a borda
 evita que o Tesseract interprete o limite da imagem como texto. Também foram
 testadas binarizações externas, remoção de ruído
-e ampliação; mas descartadas porque não melhoraram o resultado. A binarização
-que ficou é a interna do Tesseract (Sauvola), mostrada à direita na
+e ampliação, mas foram descartadas porque não melhoraram o resultado. A binarização
+utilizada é a interna do Tesseract (Sauvola), mostrada à direita na
 Figura~\ref{fig:preprocessamento}, junto com a imagem original e a preparada.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.30\textwidth]{../src/data/inputs/5_RedesRecorrentes/R1.jpeg}\hfill
 \includegraphics[width=0.30\textwidth]{../src/output/1_processed/5_RedesRecorrentes/R1_gray.png}\hfill
-\includegraphics[width=0.30\textwidth]{../src/output/1_processed/5_RedesRecorrentes/R1_bin.png}
+\includegraphics[width=0.30\textwidth]{../src/output/figures/R1_bin.png}
 \caption{Da esquerda para a direita: fotografia original; imagem preparada
 (cinza, margens removidas e borda branca, etapa 1); imagem binarizada pelo
 método Sauvola, gerada internamente pelo Tesseract (etapa 2).}
@@ -83,21 +83,21 @@ método Sauvola, gerada internamente pelo Tesseract (etapa 2).}
 \end{figure}
 
 \subsection{Execução e organização dos resultados}
-O pipeline de execução é dividido em três etapas, que podem ser executadas separadamente. Abaixo é mostrado o fluxo de execução e a organização dos resultados.
+O pipeline de execução é dividido em três etapas, que podem ser executadas separadamente. Abaixo, é mostrado o fluxo de execução e a organização dos resultados.
 
 \begin{lstlisting}
 # executado a partir de src/
 python -m tools.setup_tessdata   # modelo best (uma vez)
-python -m pipeline 1             # pre-processamento
+python -m pipeline 1             # pré-processamento
 python -m pipeline 2             # OCR com Tesseract
-python -m pipeline 3             # avaliacao CER/WER
+python -m pipeline 3             # avaliação CER/WER
 \end{lstlisting}
 
 O comando do Tesseract usa o modelo \texttt{tessdata\_best}, o motor LSTM,
 PSM 6 e a binarização Sauvola interna:
 
 \begin{lstlisting}
-tesseract <imagem> <saida> -l por --oem 1 --psm 6 \
+tesseract <imagem> <saída> -l por --oem 1 --psm 6 \
   --tessdata-dir tessdata_best \
   -c thresholding_method=2 \
   -c thresholding_window_size=0.5 \
@@ -114,7 +114,7 @@ src/output/2_tesseract/
 \end{lstlisting}
 
 \subsection{Resultados por atividade e imagem}
-A Tabela~\ref{tab:resultados} mostra a quantidade de palavras e a confiança média informada pelo Tesseract. A confiança fica em torno de 30\%, provavelmente por ser texto manuscrito. Mais palavras não indica um bom resultado, pois os resultados podem ser resumidos em simbolos, palavras inexistentes e fragmentos sem sentido de texto.
+A Tabela~\ref{tab:resultados} mostra a quantidade de palavras e a confiança média informada pelo Tesseract. A confiança fica em torno de 30\%, provavelmente por ser texto manuscrito. Mais palavras não indicam um bom resultado, pois os resultados podem ser resumidos em símbolos, palavras inexistentes e fragmentos de texto sem sentido.
 
 \begin{table}[H]
 \centering

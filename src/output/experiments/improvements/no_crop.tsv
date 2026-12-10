@@ -1,0 +1,11 @@
+﻿variant	image	cer	wer	words
+norm	R1	0.7100	0.9412	187
+norm_border	R1	0.7168	0.9412	187
+norm_deskew	R1	0.7080	0.9286	204
+gray_deskew	R1	0.7549	0.9076	140
+norm_crop_deskew	R1	0.7002	0.9244	195
+norm	R2	0.6841	0.9609	229
+norm_border	R2	0.6914	0.9261	216
+norm_deskew	R2	0.6695	0.9435	209
+gray_deskew	R2	0.7113	0.9217	196
+norm_crop_deskew	R2	0.6621	0.9087	204

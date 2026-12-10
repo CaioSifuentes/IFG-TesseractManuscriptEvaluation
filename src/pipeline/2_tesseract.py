@@ -40,7 +40,7 @@ def main():
         print(f'File: {model_path}')
         print(f'SHA256: {model_sha}')
     print(f'PSM {PSM} | Sauvola method {THRESHOLD_METHOD}, window {THRESHOLD_WINDOW}, kfactor {THRESHOLD_KFACTOR}')
-    images = sorted((path for path in INPUT.rglob('*') if path.suffix.lower() in EXTENSIONS and (not path.stem.endswith('_bin'))))
+    images = sorted((path for path in INPUT.rglob('*') if path.suffix.lower() in EXTENSIONS))
     rows = []
     for index, image in enumerate(images, start=1):
         relative = image.relative_to(INPUT)

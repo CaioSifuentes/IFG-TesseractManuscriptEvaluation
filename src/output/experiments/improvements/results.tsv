@@ -1,0 +1,149 @@
+﻿stage	variant	psm	image	cer	wer	words	params
+preproc	gray	6	R1	0.7441	0.9328	188	
+preproc	gray	6	R2	0.7082	0.9261	205	
+preproc	border	6	R1	0.7715	0.9496	164	
+preproc	border	6	R2	0.7395	0.9304	202	
+preproc	crop	6	R1	0.7861	0.9118	150	
+preproc	crop	6	R2	0.7939	0.9261	139	
+preproc	crop_border	6	R1	0.7744	0.9412	178	
+preproc	crop_border	6	R2	0.7479	0.9261	171	
+preproc	deskew	6	R1	0.7773	0.9244	145	
+preproc	deskew	6	R2	0.7155	0.9304	208	
+preproc	crop_deskew	6	R1	0.7578	0.9118	182	
+preproc	crop_deskew	6	R2	0.7092	0.9522	215	
+preproc	norm	6	R1	0.7510	0.9496	199	
+preproc	norm	6	R2	0.7176	1.0261	245	
+preproc	norm_crop	6	R1	0.7568	0.9202	174	
+preproc	norm_crop	6	R2	0.7427	0.9348	211	
+preproc	norm_crop_deskew	6	R1	0.7402	0.9412	213	
+preproc	norm_crop_deskew	6	R2	0.7155	1.0826	262	
+preproc	otsu	6	R1	0.7383	0.9412	190	
+preproc	otsu	6	R2	0.7364	0.9609	202	
+preproc	adaptive	6	R1	0.7520	0.9412	188	
+preproc	adaptive	6	R2	0.7531	0.9304	172	
+preproc	erosion	6	R1	0.7568	0.9370	167	
+preproc	erosion	6	R2	0.7427	0.9435	205	
+preproc	dilation	6	R1	0.7803	0.9412	123	
+preproc	dilation	6	R2	0.7155	0.9348	180	
+preproc	gray_x1.5	6	R1	0.7666	0.9538	216	
+preproc	gray_x1.5	6	R2	0.7291	0.9130	207	
+preproc	crop_x1.5	6	R1	0.7637	0.9622	212	
+preproc	crop_x1.5	6	R2	0.7374	0.9739	234	
+preproc	norm_crop_deskew_x1.5	6	R1	0.7461	0.9538	225	
+preproc	norm_crop_deskew_x1.5	6	R2	0.7469	0.9913	238	
+preproc	gray_x2.0	6	R1	0.7578	0.9706	231	
+preproc	gray_x2.0	6	R2	0.7343	0.9261	206	
+preproc	crop_x2.0	6	R1	0.7373	1.0084	245	
+preproc	crop_x2.0	6	R2	0.7615	0.9348	188	
+preproc	norm_crop_deskew_x2.0	6	R1	0.7510	1.0882	276	
+preproc	norm_crop_deskew_x2.0	6	R2	0.7301	0.9609	219	
+default	gray	6	R1	0.7441	0.9328	188	
+default	gray	6	R2	0.7082	0.9261	205	
+th_adaptive	gray	6	R1	0.7578	0.9454	203	-c thresholding_method=1
+th_adaptive	gray	6	R2	0.7678	0.9304	174	-c thresholding_method=1
+th_sauvola	gray	6	R1	0.7646	0.9412	149	-c thresholding_method=2
+th_sauvola	gray	6	R2	0.6998	0.9913	233	-c thresholding_method=2
+whitelist	gray	6	R1	0.7451	0.9370	185	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+whitelist	gray	6	R2	0.7176	0.9391	201	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+blacklist	gray	6	R1	0.7432	0.9328	190	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+blacklist	gray	6	R2	0.7061	0.9261	208	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+without_dawg	gray	6	R1	0.7441	0.9328	188	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+without_dawg	gray	6	R2	0.7082	0.9261	205	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+spaces	gray	6	R1	0.7441	0.9328	188	-c preserve_interword_spaces=1
+spaces	gray	6	R2	0.7082	0.9261	205	-c preserve_interword_spaces=1
+without_tables	gray	6	R1	0.7441	0.9328	188	-c textord_tabfind_find_tables=0
+without_tables	gray	6	R2	0.7082	0.9261	205	-c textord_tabfind_find_tables=0
+dpi300	gray	6	R1	0.7441	0.9328	188	-c user_defined_dpi=300
+dpi300	gray	6	R2	0.7082	0.9261	205	-c user_defined_dpi=300
+wl_without_dawg	gray	6	R1	0.7451	0.9370	185	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+wl_without_dawg	gray	6	R2	0.7176	0.9391	201	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+tessdata_best	gray	6	R1	0.7334	0.9454	202	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+tessdata_best	gray	6	R2	0.7061	0.9391	219	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+best_whitelist	gray	6	R1	0.7383	0.9454	201	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_whitelist	gray	6	R2	0.7134	0.9391	222	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_th_sauvola	gray	6	R1	0.7393	0.9202	148	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+best_th_sauvola	gray	6	R2	0.7029	1.0087	247	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+default	norm_crop_deskew	6	R1	0.7402	0.9412	213	
+default	norm_crop_deskew	6	R2	0.7155	1.0826	262	
+th_adaptive	norm_crop_deskew	6	R1	0.7305	0.9664	234	-c thresholding_method=1
+th_adaptive	norm_crop_deskew	6	R2	0.7123	0.9609	230	-c thresholding_method=1
+th_sauvola	norm_crop_deskew	6	R1	0.7363	0.9118	178	-c thresholding_method=2
+th_sauvola	norm_crop_deskew	6	R2	0.6841	0.9435	202	-c thresholding_method=2
+whitelist	norm_crop_deskew	6	R1	0.7451	0.9328	210	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+whitelist	norm_crop_deskew	6	R2	0.7228	1.1000	265	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+blacklist	norm_crop_deskew	6	R1	0.7383	0.9412	213	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+blacklist	norm_crop_deskew	6	R2	0.7197	1.1000	267	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+without_dawg	norm_crop_deskew	6	R1	0.7402	0.9412	213	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+without_dawg	norm_crop_deskew	6	R2	0.7155	1.0826	262	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+spaces	norm_crop_deskew	6	R1	0.7402	0.9412	213	-c preserve_interword_spaces=1
+spaces	norm_crop_deskew	6	R2	0.7155	1.0826	262	-c preserve_interword_spaces=1
+without_tables	norm_crop_deskew	6	R1	0.7402	0.9412	213	-c textord_tabfind_find_tables=0
+without_tables	norm_crop_deskew	6	R2	0.7155	1.0826	262	-c textord_tabfind_find_tables=0
+dpi300	norm_crop_deskew	6	R1	0.7402	0.9412	213	-c user_defined_dpi=300
+dpi300	norm_crop_deskew	6	R2	0.7155	1.0826	262	-c user_defined_dpi=300
+wl_without_dawg	norm_crop_deskew	6	R1	0.7451	0.9328	210	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+wl_without_dawg	norm_crop_deskew	6	R2	0.7228	1.1000	265	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+tessdata_best	norm_crop_deskew	6	R1	0.7363	0.9328	210	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+tessdata_best	norm_crop_deskew	6	R2	0.7103	1.0522	253	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+best_whitelist	norm_crop_deskew	6	R1	0.7354	0.9328	210	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_whitelist	norm_crop_deskew	6	R2	0.7165	1.0609	253	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_th_sauvola	norm_crop_deskew	6	R1	0.7207	0.9076	181	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+best_th_sauvola	norm_crop_deskew	6	R2	0.7092	0.9435	197	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+default	crop_deskew	6	R1	0.7578	0.9118	182	
+default	crop_deskew	6	R2	0.7092	0.9522	215	
+th_adaptive	crop_deskew	6	R1	0.7402	1.0084	246	-c thresholding_method=1
+th_adaptive	crop_deskew	6	R2	0.7437	0.9391	195	-c thresholding_method=1
+th_sauvola	crop_deskew	6	R1	0.7471	0.9412	194	-c thresholding_method=2
+th_sauvola	crop_deskew	6	R2	0.6862	0.9261	196	-c thresholding_method=2
+whitelist	crop_deskew	6	R1	0.7598	0.9286	179	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+whitelist	crop_deskew	6	R2	0.7144	0.9609	211	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+blacklist	crop_deskew	6	R1	0.7578	0.9118	182	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+blacklist	crop_deskew	6	R2	0.7103	0.9522	215	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+without_dawg	crop_deskew	6	R1	0.7578	0.9118	182	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+without_dawg	crop_deskew	6	R2	0.7092	0.9522	215	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+spaces	crop_deskew	6	R1	0.7578	0.9118	182	-c preserve_interword_spaces=1
+spaces	crop_deskew	6	R2	0.7092	0.9522	215	-c preserve_interword_spaces=1
+without_tables	crop_deskew	6	R1	0.7578	0.9118	182	-c textord_tabfind_find_tables=0
+without_tables	crop_deskew	6	R2	0.7092	0.9522	215	-c textord_tabfind_find_tables=0
+dpi300	crop_deskew	6	R1	0.7578	0.9118	182	-c user_defined_dpi=300
+dpi300	crop_deskew	6	R2	0.7092	0.9522	215	-c user_defined_dpi=300
+wl_without_dawg	crop_deskew	6	R1	0.7598	0.9286	179	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+wl_without_dawg	crop_deskew	6	R2	0.7144	0.9609	211	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+tessdata_best	crop_deskew	6	R1	0.7471	0.9328	187	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+tessdata_best	crop_deskew	6	R2	0.7113	0.9739	226	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+best_whitelist	crop_deskew	6	R1	0.7500	0.9286	188	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_whitelist	crop_deskew	6	R2	0.7134	0.9696	224	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_th_sauvola	crop_deskew	6	R1	0.7227	0.9454	212	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+best_th_sauvola	crop_deskew	6	R2	0.6998	0.9217	203	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+default	norm	6	R1	0.7510	0.9496	199	
+default	norm	6	R2	0.7176	1.0261	245	
+th_adaptive	norm	6	R1	0.8184	0.9202	111	-c thresholding_method=1
+th_adaptive	norm	6	R2	0.7291	0.9391	212	-c thresholding_method=1
+th_sauvola	norm	6	R1	0.7422	0.9244	185	-c thresholding_method=2
+th_sauvola	norm	6	R2	0.6402	0.9565	227	-c thresholding_method=2
+whitelist	norm	6	R1	0.7529	0.9496	198	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+whitelist	norm	6	R2	0.7186	1.0261	246	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+blacklist	norm	6	R1	0.7500	0.9496	200	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+blacklist	norm	6	R2	0.7186	1.0391	249	"-c tessedit_char_blacklist=|~^_{}[]<>@#$&\""'`"
+without_dawg	norm	6	R1	0.7510	0.9496	199	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+without_dawg	norm	6	R2	0.7176	1.0261	245	-c load_system_dawg=0 -c load_freq_dawg=0 -c load_unambig_dawg=0
+spaces	norm	6	R1	0.7510	0.9496	199	-c preserve_interword_spaces=1
+spaces	norm	6	R2	0.7176	1.0261	245	-c preserve_interword_spaces=1
+without_tables	norm	6	R1	0.7510	0.9496	199	-c textord_tabfind_find_tables=0
+without_tables	norm	6	R2	0.7176	1.0261	245	-c textord_tabfind_find_tables=0
+dpi300	norm	6	R1	0.7510	0.9496	199	-c user_defined_dpi=300
+dpi300	norm	6	R2	0.7176	1.0261	245	-c user_defined_dpi=300
+wl_without_dawg	norm	6	R1	0.7529	0.9496	198	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+wl_without_dawg	norm	6	R2	0.7186	1.0261	246	-c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x  -c load_system_dawg=0 -c load_freq_dawg=0
+tessdata_best	norm	6	R1	0.7412	0.9538	199	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+tessdata_best	norm	6	R2	0.7270	1.0739	257	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best
+best_whitelist	norm	6	R1	0.7422	0.9454	196	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_whitelist	norm	6	R2	0.7301	1.0870	260	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c tessedit_char_whitelist=abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúüçABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÜÇ0123456789.,;:!?%-()+/*=x 
+best_th_sauvola	norm	6	R1	0.7246	0.9244	182	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+best_th_sauvola	norm	6	R2	0.6757	0.9696	229	--tessdata-dir C:\Users\caioc\AppData\Local\Temp\opencode\tessdata_best -c thresholding_method=2
+psm	gray	4	R1	0.9609	0.9832	16	-c preserve_interword_spaces=1
+psm	gray	4	R2	0.7814	0.9261	132	-c preserve_interword_spaces=1
+psm	gray	11	R1	0.7959	0.9244	129	-c preserve_interword_spaces=1
+psm	gray	11	R2	0.7887	0.9087	134	-c preserve_interword_spaces=1
+psm	gray	12	R1	0.7861	0.9328	131	-c preserve_interword_spaces=1
+psm	gray	12	R2	0.7939	0.9174	141	-c preserve_interword_spaces=1

@@ -1,26 +1,26 @@
 % !TEX root = ../main.tex
 % =====================================================================
 \section{Funcionamento do Tesseract OCR}
-O Tesseract é um mecanismo de ORC (Optical Character Recognition) que realiza o reconhecimento de texto em imagens por meio de uma série de etapas de processamento. É muito importante reforçar que este mecanismo foi desenvolvido para lidar com imagens de textos impressos, e não manuscritos.
+O Tesseract é um mecanismo de OCR (Optical Character Recognition) que realiza o reconhecimento de texto em imagens por meio de uma série de etapas de processamento. É muito importante reforçar que este mecanismo foi desenvolvido para lidar com imagens de textos impressos, e não manuscritos.
 
 \subsection{Etapas do processamento}
 
 \subsubsection{Imagem de Entrada}
-O Tesseract recebe como entrada uma imagem que contém algum texto à ser reconhecido. É muito importante reforçar que este mecanismo foi desenvolvido para lidar com imagens de textos impressos, e não manuscritos. Ainda assim, os experimentos realizados neste trabalho são executados com imagens de textos manuscritos.
+O Tesseract recebe como entrada uma imagem que contém algum texto a ser reconhecido. É muito importante reforçar que este mecanismo foi desenvolvido para lidar com imagens de textos impressos, e não manuscritos. Ainda assim, os experimentos realizados neste trabalho são executados com imagens de textos manuscritos.
 
 \subsubsection{Pré-Processamento da Imagem}
-O próprio mecanismo de OCR realiza o pré-processamento da imagem de entrada, como a conversão para escala de cinza, binarização e remoções de ruídos.
+O próprio mecanismo de OCR realiza o pré-processamento da imagem de entrada, como a conversão para escala de cinza, binarização e remoção de ruído.
 
-Portanto, não é necessário realizar nenhum pré-processamento na imagem antes de passá-la para o Tesseract, apesar de que isso possa ser feito para melhorar os resultados do reconhecimento.
+Portanto, não é necessário realizar nenhum pré-processamento na imagem antes de passá-la para o Tesseract, embora isso possa ser feito para melhorar os resultados do reconhecimento.
 
 \subsubsection{Análise de Layout}
-Uma etapa essencial do Tesseract é a análise de layout. Ela consiste em identificar como o documento está estruturado, seja identificar blocos de texto, quantidade de colunas, formato das linhas, quais regiões devem ser interpretadas ou não, entre outros.
+Uma etapa essencial do Tesseract é a análise de layout. Ela consiste em identificar como o documento está estruturado: blocos de texto, quantidade de colunas, formato das linhas e quais regiões devem ser interpretadas ou não, entre outros elementos.
 
-A parte mais importante desta etapa é a identificação de blocos de texto, linhas e palavras. Para isso, ele analisa a distribuição de pixels (buscando regiões com maior densidade), espaços vazios e alinhamentos. Em seguida encontra linhas e palavras através da analise de espaçamento vertical e horizontal, respectivamente.
-Após esta identificação, linhas são enviadas para próxima etapa.
+A parte mais importante desta etapa é a identificação de blocos de texto, linhas e palavras. Para isso, ele analisa a distribuição de pixels (buscando regiões com maior densidade), espaços vazios e alinhamentos. Em seguida, encontra linhas e palavras através da análise de espaçamento vertical e horizontal, respectivamente.
+Após esta identificação, linhas são enviadas para a próxima etapa.
 
 \subsubsection{Reconhecimento de Caracteres (LSTM)}
-Esta etapa é onde interpretamos o conteúdo textual da imagem e efetivamente realizamos o reconhecimento de caracteres. O Tesseract utiliza uma rede neural recorrente do tipo LSTM (Long Short-Term Memory) para realizar este reconhecimento.
+Nesta etapa, interpretamos o conteúdo textual da imagem e efetivamente realizamos o reconhecimento de caracteres. O Tesseract utiliza uma rede neural recorrente do tipo LSTM (Long Short-Term Memory) para realizar este reconhecimento.
 
 A escolha de uma rede recorrente se dá pelo fato de que o reconhecimento não exige apenas a identificação de um caractere individual, mas a interpretação sequencial de uma palavra ou linha de texto. Isto é, o reconhecimento de um caractere depende de um contexto dado pelos outros caracteres ao redor.
 
@@ -29,17 +29,17 @@ Um ponto interessante é que o Tesseract utiliza uma rede LSTM bidirecional, pod
 A saída da rede consiste em probabilidades de cada caractere em cada posição de uma sequência. Como a rede não sabe o tamanho de uma palavra (o tamanho da sequência), ela utiliza o algoritmo CTC (Connectionist Temporal Classification). Este algoritmo introduz o caractere \texttt{blank}, que indica que não há caractere naquela posição. Após o reconhecimento dos caracteres, o Tesseract remove os \texttt{blank} e caracteres repetidos consecutivos, obtendo assim a palavra final.
 
 \subsubsection{Decodificação e Pós-Processamento}
-Alguns caracteres podem não ser reconhecidos corretamente. Para aliviar estes erros, o Tesseract utiliza alguns possíveis métodos de pós-processamento, como a utilização de dicionários e regras gramaticais. Ao gerar a palavra \texttt{C4T}, confundindo um A com um 4, por exemplo, o Tesseract pode verificar que não existe esta palavra no idioma, e substitui-la por \texttt{CAT}, que é a palavra mais próxima.
+Alguns caracteres podem não ser reconhecidos corretamente. Para aliviar estes erros, o Tesseract utiliza alguns possíveis métodos de pós-processamento, como a utilização de dicionários e regras gramaticais. Ao gerar a palavra \texttt{C4T}, confundindo um A com um 4, por exemplo, o Tesseract pode verificar que não existe esta palavra no idioma e substituí-la por \texttt{CAT}, que é a palavra mais próxima.
 
 \subsection{Arquitetura do Modelo}
 O modelo de rede neural utilizado pelo Tesseract mistura convolução e recorrência. As camadas convolucionais fazem a extração de características da imagem, enquanto as camadas recorrentes interpretam estas características de forma sequencial.
-Usando a linguagem VGSL (Variable Graph Specification Language), a arquitetura do modelo utilizado para o idioma português é representada da seguinte forma \cite{tessdatafast}:
+Usando a linguagem VGSL (Variable Graph Specification Language), a arquitetura do modelo utilizado para o idioma português é representada da seguinte forma \cite{tessdatabest}:
 
 \begin{verbatim}
-[1,36,0,1 Ct3,3,16 Mp3,3 Lfys48 Lfx96 Lrx96 Lfx192 O1c1]
+[1,48,0,1 Ct3,3,16 Mp3,3 Lfys64 Lfx64 Lrx64 Lfx384 O1c1]
 \end{verbatim}
 
-\textbf{Entrada (\texttt{1,36,0,1}):} Indica uma imagem com altura fixa de 36 pixels e largura variável. Esta entrada é a linha escolhida para reconhecimento no momento.
+\textbf{Entrada (\texttt{1,48,0,1}):} Indica uma imagem com altura fixa de 48 pixels e largura variável. Esta entrada é a linha escolhida para reconhecimento no momento.
 
 \textbf{Camada de Convolução (\texttt{Ct3,3,16}):} Aplica 16 filtros de
 convolução 3$\times$3 sobre a imagem de entrada, com ativação tanh. Cada
@@ -49,19 +49,19 @@ filtro aprende a detectar padrões locais, como bordas, traços e curvas.
 3$\times$3 dos mapas de características ao seu valor máximo. Isso diminui a
 resolução espacial e o custo computacional.
 
-\textbf{LSTM de Resumo Vertical (\texttt{Lfys48}):} Percorre o eixo vertical
-da imagem e resume a altura a uma única posição, com 48 saídas. Assim,
+\textbf{LSTM de Resumo Vertical (\texttt{Lfys64}):} Percorre o eixo vertical
+da imagem e resume a altura a uma única posição, com 64 saídas. Assim,
 converte o mapa bidimensional em uma sequência unidimensional ao longo da
 largura.
 
-\textbf{LSTM Horizontal Direta (\texttt{Lfx96}):} Processa a sequência
-horizontal da esquerda para a direita, com 96 saídas.
+\textbf{LSTM Horizontal Direta (\texttt{Lfx64}):} Processa a sequência
+horizontal da esquerda para a direita, com 64 saídas.
 
-\textbf{LSTM Horizontal Reversa (\texttt{Lrx96}):} Processa a mesma sequência
-no sentido inverso, da direita para a esquerda, também com 96 saídas.
+\textbf{LSTM Horizontal Reversa (\texttt{Lrx64}):} Processa a mesma sequência
+no sentido inverso, da direita para a esquerda, também com 64 saídas.
 
-\textbf{LSTM Horizontal Final (\texttt{Lfx192}):} Faz uma nova passagem
-direta no eixo horizontal, agora com 192 saídas. Integra as representações
+\textbf{LSTM Horizontal Final (\texttt{Lfx384}):} Faz uma nova passagem
+direta no eixo horizontal, agora com 384 saídas. Integra as representações
 das duas direções.
 
 \textbf{Camada de Saída (\texttt{O1c1}):} Produz uma sequência de
@@ -84,21 +84,21 @@ Tabela~\ref{tab:hiperparametros} resume os valores registrados para o modelo
 \textbf{Parâmetro} & \textbf{Valor} \\
 \midrule
 \texttt{version} & \texttt{4.00.00alpha:por:synth20170629} \\
-\texttt{iteration} & 1.850.300 \\
-\texttt{sample\_iteration} & 1.850.422 \\
+\texttt{iteration} & 3.256.000 \\
+\texttt{sample\_iteration} & 3.256.189 \\
 \texttt{null\_char} & 118 \\
 \midrule
 \textbf{Camada} & \textbf{Learning rate} \\
 \midrule
 \texttt{Input} & 0,001 \\
 \texttt{Convolve} & 0,001 \\
-\texttt{ConvNL} & 0,000125 \\
+\texttt{ConvNL} & 0,000176777 \\
 \texttt{Maxpool} & 0,001 \\
-\texttt{Lfys48} & 0,000125 \\
-\texttt{Lfx96} & 0,000125 \\
-\texttt{Lrx96} & 0,000125 \\
-\texttt{Lfx192} & 0,000125 \\
-\texttt{Output} & 0,000125 \\
+\texttt{Lfys64} & 0,000176777 \\
+\texttt{Lfx64} & 0,000176777 \\
+\texttt{Lrx64} & 0,000176777 \\
+\texttt{Lfx384} & 0,000176777 \\
+\texttt{Output} & 0,000176777 \\
 \bottomrule
 \end{tabularx}
 \end{table}
